@@ -30,7 +30,14 @@ The script recreates your own schema from the first review, named `review_` plus
 **A1** Which customers have at least 2 paid orders, and what did they spend (the sum of `qty * unit_price`)? Write it as a CTE with named steps: first the paid orders, then the totals per customer, then the final list with names. Expect 2 rows; Amira shows 3 orders and 320.00.
 
 ```sql
+which paid orders as (
+select id, customer_id
+from orders
+where status = 'paid' AND customer_id is not null
+)
 
+select *
+from order_lines
 ```
 
 Why do you need `COUNT(DISTINCT ...)` for the number of orders?
