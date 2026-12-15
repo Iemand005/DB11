@@ -34,6 +34,10 @@ which paid orders as (
 select id, customer_id
 from orders
 where status = 'paid' AND customer_id is not null
+),
+per_customer as (
+select customer_id, total_orders, total_spending
+from paid
 )
 
 select *
